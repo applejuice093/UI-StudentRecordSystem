@@ -30,3 +30,10 @@ nbproject/private/
 
 # Local build output from the Makefile
 out/
+
+# IDE / OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
