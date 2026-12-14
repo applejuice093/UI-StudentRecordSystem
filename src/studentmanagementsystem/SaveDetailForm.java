@@ -208,6 +208,8 @@ public class SaveDetailForm extends javax.swing.JFrame {
             jTextField3.setText("");
             jTextField4.setText("");
             jTextField5.setText("");
+            // Ready for the next student without reaching for the mouse.
+            jTextField1.requestFocusInWindow();
         } else {
             JOptionPane.showMessageDialog(this, "Failed to save student details.");
         }
