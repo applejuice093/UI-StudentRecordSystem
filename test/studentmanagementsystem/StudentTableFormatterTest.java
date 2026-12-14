@@ -38,6 +38,16 @@ public class StudentTableFormatterTest {
         check("20-char reg no keeps columns aligned", wideLines[2].length() == wideLines[0].length());
         check("20-char reg no not truncated", wideLines[2].startsWith("A".repeat(20) + " "));
 
+        StudentTableFormatter none = new StudentTableFormatter();
+        check("empty table has no rows", none.rowCount() == 0);
+        check("empty summary says none found", none.toStringWithSummary().trim().endsWith("No students found."));
+        StudentTableFormatter one = new StudentTableFormatter().addRow("RA1", "Bob Lee", 1, 1, BigDecimal.ONE);
+        check("one row counted", one.rowCount() == 1);
+        check("singular summary", one.toStringWithSummary().trim().endsWith("1 student"));
+        one.addRow("RA2", "Ann Lee", 1, 1, BigDecimal.ONE);
+        check("plural summary", one.toStringWithSummary().trim().endsWith("2 students"));
+        check("summary keeps the table", one.toStringWithSummary().startsWith(one.toString()));
+
         check("short name untouched", StudentTableFormatter.truncate("Bob").equals("Bob"));
         String longName = "A".repeat(40);
         String cut = StudentTableFormatter.truncate(longName);
