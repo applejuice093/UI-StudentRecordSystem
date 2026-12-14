@@ -11,25 +11,18 @@ The application lets a registered user log in, add student records and view or s
 
 ## 🛠️ Technologies Used
 
-Java (JDK 17 or higher)
-
-Java Swing (GUI)
-
-MySQL Database
-
-JDBC (Java Database Connectivity)
-
-NetBeans IDE
+- Java (JDK 17 or higher)
+- Java Swing (GUI)
+- MySQL Database
+- JDBC (Java Database Connectivity)
+- NetBeans IDE
 
 ## 🎯 Objectives
 
-To understand Java GUI programming
-
-To connect Java application with MySQL database
-
-To insert and query records safely using JDBC prepared statements
-
-To develop a user-friendly desktop application
+- To understand Java GUI programming
+- To connect Java application with MySQL database
+- To insert and query records safely using JDBC prepared statements
+- To develop a user-friendly desktop application
 
 ## 📂 Project Structure
 ```
@@ -122,11 +115,9 @@ plain-text rows without waiting for a login, delete them
 
 ## 🖥️ User Interface
 
-Designed using Java Swing
-
-Created using NetBeans GUI Builder
-
-Simple and interactive layout
+- Designed using Java Swing
+- Created using NetBeans GUI Builder
+- Simple and interactive layout
 
 ## ✨ Features
 
@@ -149,13 +140,10 @@ The Swing forms and SQL itself are tested manually against a local MySQL.
 
 ## 🚀 Future Enhancements
 
-Update and delete student records
-
-Improved UI using JavaFX
-
-Data export functionality
-
-Role-based access control
+- Update and delete student records
+- Improved UI using JavaFX
+- Data export functionality
+- Role-based access control
 
 ## 👨‍💻 Developed By
 
