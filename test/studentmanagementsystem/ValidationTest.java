@@ -27,11 +27,21 @@ public class ValidationTest {
         expectInvalid("regNo null", Validation.validateRegNo(null));
         expectInvalid("regNo symbols", Validation.validateRegNo("RA'; DROP"));
         expectInvalid("regNo too long", Validation.validateRegNo("A".repeat(21)));
+        expectInvalid("regNo only dashes", Validation.validateRegNo("---"));
+        expectInvalid("regNo single dash", Validation.validateRegNo("-"));
+        expectValid("regNo single digit", Validation.validateRegNo("7"));
 
         expectValid("name", Validation.validateFullName("Aniket Mahto"));
         expectValid("name apostrophe", Validation.validateFullName("D'Souza"));
         expectInvalid("name digits", Validation.validateFullName("R2D2"));
         expectInvalid("name 1 char", Validation.validateFullName("A"));
+        expectValid("firstError none", Validation.firstError(null, null));
+        expectValid("firstError empty", Validation.firstError());
+        expectEqual("firstError picks first", "a", Validation.firstError(null, "a", "b"));
+        expectInvalid("name only dots", Validation.validateFullName(".."));
+        expectInvalid("name only punctuation", Validation.validateFullName("- '"));
+        expectValid("name with accents", Validation.validateFullName("Jos\u00e9 N\u00fa\u00f1ez"));
+        expectValid("name initials", Validation.validateFullName("A. K."));
 
         expectValid("year 1", Validation.validateYear("1"));
         expectValid("year 5", Validation.validateYear("5"));

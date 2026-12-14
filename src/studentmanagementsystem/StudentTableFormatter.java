@@ -9,14 +9,17 @@ import java.math.RoundingMode;
  */
 public final class StudentTableFormatter {
 
-    static final String ROW_FORMAT = "%-18s %-30s %6s %8s %6s%n";
+    /** Matches students.reg_no VARCHAR(20) so the longest number still lines up. */
+    static final int REG_NO_WIDTH = 20;
     static final int NAME_WIDTH = 30;
+    static final String ROW_FORMAT = "%-" + REG_NO_WIDTH + "s %-" + NAME_WIDTH + "s %6s %8s %6s%n";
 
     private final StringBuilder sb = new StringBuilder();
+    private int rows = 0;
 
     public StudentTableFormatter() {
         sb.append(String.format(ROW_FORMAT, "Reg No", "Full Name", "Year", "Semester", "CGPA"));
-        sb.append(String.format(ROW_FORMAT, "-".repeat(18), "-".repeat(NAME_WIDTH), "----", "--------", "----"));
+        sb.append(String.format(ROW_FORMAT, "-".repeat(REG_NO_WIDTH), "-".repeat(NAME_WIDTH), "----", "--------", "----"));
     }
 
     /** Appends one student row. Null text values are shown as blanks. */
@@ -27,7 +30,24 @@ public final class StudentTableFormatter {
                 year,
                 semester,
                 formatCgpa(cgpa)));
+        rows++;
         return this;
+    }
+
+    /** Number of student rows added so far (header lines not counted). */
+    public int rowCount() {
+        return rows;
+    }
+
+    /**
+     * Returns the table followed by a one-line summary such as "3 students",
+     * or a "No students found." line when no rows were added, so an empty
+     * result never looks like a blank or broken screen.
+     */
+    public String toStringWithSummary() {
+        String summary = rows == 0 ? "No students found."
+                : rows + (rows == 1 ? " student" : " students");
+        return sb.toString() + System.lineSeparator() + summary + System.lineSeparator();
     }
 
     /** Shortens names longer than the column so alignment stays intact. */

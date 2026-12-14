@@ -25,8 +25,13 @@ public final class Validation {
         if (regNo == null || regNo.isBlank()) {
             return "Registration Number is required.";
         }
-        if (!regNo.trim().matches("[A-Za-z0-9-]{1,20}")) {
+        String trimmed = regNo.trim();
+        if (!trimmed.matches("[A-Za-z0-9-]{1,20}")) {
             return "Registration Number may only contain letters, digits and '-' (max 20 characters).";
+        }
+        // "-" or "---" passes the character check but isn't a real number.
+        if (!trimmed.matches(".*[A-Za-z0-9].*")) {
+            return "Registration Number must contain at least one letter or digit.";
         }
         return null;
     }
@@ -37,6 +42,10 @@ public final class Validation {
         }
         if (!name.trim().matches("[\\p{L} .'-]{2,100}")) {
             return "Full Name must be 2-100 characters and contain only letters, spaces, '.', ''' or '-'.";
+        }
+        // Punctuation-only input such as "..", "- -" or "''" is not a name.
+        if (!name.matches(".*\\p{L}.*")) {
+            return "Full Name must contain at least one letter.";
         }
         return null;
     }
@@ -107,6 +116,22 @@ public final class Validation {
      */
     public static String normalizeFullName(String name) {
         return name == null ? "" : name.trim().replaceAll("\\s+", " ");
+    }
+
+    /**
+     * Returns the first non-null message, or null when every check passed.
+     * Lets a form run all its validators and show one error at a time.
+     */
+    public static String firstError(String... errors) {
+        if (errors == null) {
+            return null;
+        }
+        for (String e : errors) {
+            if (e != null) {
+                return e;
+            }
+        }
+        return null;
     }
 
     private static String validateIntRange(String raw, String label, int min, int max) {

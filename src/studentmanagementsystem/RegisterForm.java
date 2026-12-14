@@ -20,6 +20,8 @@ public class RegisterForm extends javax.swing.JFrame {
         
         initComponents();
         setLocationRelativeTo(null);
+        // Pressing Enter in the username or password field clicks Register.
+        getRootPane().setDefaultButton(jButton1);
     }
 
     /**
@@ -100,48 +102,47 @@ public class RegisterForm extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         String username = jTextField1.getText().trim();
-String password = new String(jPasswordField1.getPassword());
+        String password = new String(jPasswordField1.getPassword());
 
-// basic validation
-if (username.isEmpty() || password.isEmpty()) {
-    JOptionPane.showMessageDialog(this, "Please enter username and password.");
-    return;
-}
+        // basic validation
+        if (username.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Please enter username and password.");
+            return;
+        }
 
-String error = Validation.validateUsername(username);
-if (error == null) {
-    error = Validation.validatePassword(password);
-}
-if (error != null) {
-    JOptionPane.showMessageDialog(this, error);
-    return;
-}
+        String error = Validation.firstError(
+                Validation.validateUsername(username),
+                Validation.validatePassword(password));
+        if (error != null) {
+            JOptionPane.showMessageDialog(this, error);
+            return;
+        }
 
-String sql = "INSERT INTO users(username, password) VALUES(?, ?)";
+        String sql = "INSERT INTO users(username, password) VALUES(?, ?)";
 
-try (Connection conn = DBConnection.getConnection();
-     PreparedStatement pst = conn.prepareStatement(sql)) {
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement pst = conn.prepareStatement(sql)) {
 
-    pst.setString(1, username);
-    // Never store the plain-text password: save a salted PBKDF2 hash instead.
-    pst.setString(2, PasswordHasher.hash(password));
+            pst.setString(1, username);
+            // Never store the plain-text password: save a salted PBKDF2 hash instead.
+            pst.setString(2, PasswordHasher.hash(password));
 
-    int rows = pst.executeUpdate();
+            int rows = pst.executeUpdate();
 
-    if (rows > 0) {
-        JOptionPane.showMessageDialog(this, "Registration Successful!");
-        // Optionally switch to login screen:
-        new LoginForm().setVisible(true);
-        this.dispose();
-    } else {
-        JOptionPane.showMessageDialog(this, "Registration Failed");
-    }
+            if (rows > 0) {
+                JOptionPane.showMessageDialog(this, "Registration Successful!");
+                // Optionally switch to login screen:
+                new LoginForm().setVisible(true);
+                this.dispose();
+            } else {
+                JOptionPane.showMessageDialog(this, "Registration Failed");
+            }
 
-} catch (java.sql.SQLIntegrityConstraintViolationException ex) {
-    JOptionPane.showMessageDialog(this, "That username is already taken. Please choose another.");
-} catch (SQLException ex) {
-    JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
-}
+        } catch (java.sql.SQLIntegrityConstraintViolationException ex) {
+            JOptionPane.showMessageDialog(this, "That username is already taken. Please choose another.");
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+        }
 
     }//GEN-LAST:event_jButton1ActionPerformed
 
