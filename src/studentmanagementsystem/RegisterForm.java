@@ -20,6 +20,8 @@ public class RegisterForm extends javax.swing.JFrame {
         
         initComponents();
         setLocationRelativeTo(null);
+        // Pressing Enter in the username or password field clicks Register.
+        getRootPane().setDefaultButton(jButton1);
     }
 
     /**
