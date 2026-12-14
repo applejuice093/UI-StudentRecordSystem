@@ -35,6 +35,10 @@ public class ValidationTest {
         expectValid("name apostrophe", Validation.validateFullName("D'Souza"));
         expectInvalid("name digits", Validation.validateFullName("R2D2"));
         expectInvalid("name 1 char", Validation.validateFullName("A"));
+        expectInvalid("name only dots", Validation.validateFullName(".."));
+        expectInvalid("name only punctuation", Validation.validateFullName("- '"));
+        expectValid("name with accents", Validation.validateFullName("Jos\u00e9 N\u00fa\u00f1ez"));
+        expectValid("name initials", Validation.validateFullName("A. K."));
 
         expectValid("year 1", Validation.validateYear("1"));
         expectValid("year 5", Validation.validateYear("5"));

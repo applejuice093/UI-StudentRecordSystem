@@ -43,6 +43,10 @@ public final class Validation {
         if (!name.trim().matches("[\\p{L} .'-]{2,100}")) {
             return "Full Name must be 2-100 characters and contain only letters, spaces, '.', ''' or '-'.";
         }
+        // Punctuation-only input such as "..", "- -" or "''" is not a name.
+        if (!name.matches(".*\\p{L}.*")) {
+            return "Full Name must contain at least one letter.";
+        }
         return null;
     }
 
