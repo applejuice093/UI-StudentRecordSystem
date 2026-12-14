@@ -125,7 +125,8 @@ public class ViewStudent extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
-        // Intentionally empty: NetBeans-generated handler for pressing Enter in the field.
+        // Pressing Enter in the Registration Number field runs the search.
+        jButton2.doClick();
     }//GEN-LAST:event_jTextField1ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
