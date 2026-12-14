@@ -15,7 +15,7 @@ TEST_SOURCES := $(shell find $(TEST_DIR) -name '*.java')
 # Every test/**/*Test.java is run, so new test classes need no Makefile edit.
 TEST_CLASSES := $(subst /,.,$(patsubst $(TEST_DIR)/%.java,%,$(filter %Test.java,$(TEST_SOURCES))))
 
-.PHONY: all build test run jar clean
+.PHONY: all build test run jar clean help
 
 all: build
 
@@ -41,3 +41,10 @@ jar: build
 
 clean:
 	rm -rf $(OUT_DIR)
+
+help:
+	@echo "make build  - compile src/ into out/classes"
+	@echo "make test   - compile and run every *Test class under test/ (no DB needed)"
+	@echo "make run    - start the GUI (needs MySQL and $(MYSQL_JAR))"
+	@echo "make jar    - build out/StudentRecordSystem.jar"
+	@echo "make clean  - delete out/"
