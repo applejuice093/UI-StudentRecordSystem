@@ -6,6 +6,9 @@ TEST_DIR  := test
 OUT_DIR   := out
 MAIN      := studentmanagementsystem.StudentManagementSystem
 MYSQL_JAR ?= lib/mysql-connector-j.jar
+# Compile for Java 17 even on a newer JDK, so the jar runs on any 17+ JVM.
+JAVAC     ?= javac
+JFLAGS    ?= --release 17 -encoding UTF-8
 
 SOURCES      := $(shell find $(SRC_DIR) -name '*.java')
 TEST_SOURCES := $(shell find $(TEST_DIR) -name '*.java')
@@ -19,11 +22,11 @@ all: build
 build:
 	rm -rf $(OUT_DIR)/classes
 	mkdir -p $(OUT_DIR)/classes
-	javac -d $(OUT_DIR)/classes $(SOURCES)
+	$(JAVAC) $(JFLAGS) -d $(OUT_DIR)/classes $(SOURCES)
 
 test: build
 	mkdir -p $(OUT_DIR)/test-classes
-	javac -cp $(OUT_DIR)/classes -d $(OUT_DIR)/test-classes $(TEST_SOURCES)
+	$(JAVAC) $(JFLAGS) -cp $(OUT_DIR)/classes -d $(OUT_DIR)/test-classes $(TEST_SOURCES)
 	set -e; for t in $(TEST_CLASSES); do java -cp $(OUT_DIR)/classes:$(OUT_DIR)/test-classes $$t; done
 
 run: build
