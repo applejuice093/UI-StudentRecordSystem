@@ -25,8 +25,13 @@ public final class Validation {
         if (regNo == null || regNo.isBlank()) {
             return "Registration Number is required.";
         }
-        if (!regNo.trim().matches("[A-Za-z0-9-]{1,20}")) {
+        String trimmed = regNo.trim();
+        if (!trimmed.matches("[A-Za-z0-9-]{1,20}")) {
             return "Registration Number may only contain letters, digits and '-' (max 20 characters).";
+        }
+        // "-" or "---" passes the character check but isn't a real number.
+        if (!trimmed.matches(".*[A-Za-z0-9].*")) {
+            return "Registration Number must contain at least one letter or digit.";
         }
         return null;
     }

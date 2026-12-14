@@ -27,6 +27,9 @@ public class ValidationTest {
         expectInvalid("regNo null", Validation.validateRegNo(null));
         expectInvalid("regNo symbols", Validation.validateRegNo("RA'; DROP"));
         expectInvalid("regNo too long", Validation.validateRegNo("A".repeat(21)));
+        expectInvalid("regNo only dashes", Validation.validateRegNo("---"));
+        expectInvalid("regNo single dash", Validation.validateRegNo("-"));
+        expectValid("regNo single digit", Validation.validateRegNo("7"));
 
         expectValid("name", Validation.validateFullName("Aniket Mahto"));
         expectValid("name apostrophe", Validation.validateFullName("D'Souza"));
