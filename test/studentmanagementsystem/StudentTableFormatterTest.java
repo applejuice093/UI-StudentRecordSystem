@@ -31,6 +31,13 @@ public class StudentTableFormatterTest {
         check("rows align with header", lines[2].length() == lines[0].length());
         check("null values do not crash", lines[3].trim().startsWith("1"));
 
+        String wide = new StudentTableFormatter()
+                .addRow("A".repeat(20), "Max Length", 1, 1, BigDecimal.ONE)
+                .toString();
+        String[] wideLines = wide.split("\\R");
+        check("20-char reg no keeps columns aligned", wideLines[2].length() == wideLines[0].length());
+        check("20-char reg no not truncated", wideLines[2].startsWith("A".repeat(20) + " "));
+
         check("short name untouched", StudentTableFormatter.truncate("Bob").equals("Bob"));
         String longName = "A".repeat(40);
         String cut = StudentTableFormatter.truncate(longName);

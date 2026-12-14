@@ -9,14 +9,16 @@ import java.math.RoundingMode;
  */
 public final class StudentTableFormatter {
 
-    static final String ROW_FORMAT = "%-18s %-30s %6s %8s %6s%n";
+    /** Matches students.reg_no VARCHAR(20) so the longest number still lines up. */
+    static final int REG_NO_WIDTH = 20;
     static final int NAME_WIDTH = 30;
+    static final String ROW_FORMAT = "%-" + REG_NO_WIDTH + "s %-" + NAME_WIDTH + "s %6s %8s %6s%n";
 
     private final StringBuilder sb = new StringBuilder();
 
     public StudentTableFormatter() {
         sb.append(String.format(ROW_FORMAT, "Reg No", "Full Name", "Year", "Semester", "CGPA"));
-        sb.append(String.format(ROW_FORMAT, "-".repeat(18), "-".repeat(NAME_WIDTH), "----", "--------", "----"));
+        sb.append(String.format(ROW_FORMAT, "-".repeat(REG_NO_WIDTH), "-".repeat(NAME_WIDTH), "----", "--------", "----"));
     }
 
     /** Appends one student row. Null text values are shown as blanks. */
