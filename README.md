@@ -77,12 +77,16 @@ before running the app (defaults shown):
 
 ```bash
 export SRS_DB_PASS=your_mysql_password
+make help                                         # list the targets
 make test                                         # run unit tests
 make run                                          # launch the GUI (uses lib/mysql-connector-j.jar)
 make run MYSQL_JAR=/path/to/mysql-connector-j.jar # ...or a jar elsewhere
 make jar                                          # build out/StudentRecordSystem.jar
 java -jar out/StudentRecordSystem.jar             # run it (finds lib/mysql-connector-j.jar)
 ```
+
+The Makefile compiles with `--release 17`, so the classes and jar run on any
+Java 17+ runtime even if you build with a newer JDK.
 
 If MySQL is not running, the app reports a connection error after about
 5 seconds (`connectTimeout=5000` in the default URL) instead of freezing.
@@ -105,8 +109,8 @@ plain-text rows without waiting for a login, delete them
 
 | Field               | Rule                                        |
 |---------------------|---------------------------------------------|
-| Registration Number | letters, digits, `-`; up to 20 chars; stored upper-case |
-| Full Name           | 2–100 letters/spaces/`.`/`'`/`-`; repeated spaces collapsed |
+| Registration Number | letters, digits, `-` (at least one letter or digit); up to 20 chars; stored upper-case |
+| Full Name           | 2–100 letters/spaces/`.`/`'`/`-`, at least one letter; repeated spaces collapsed |
 | Year                | whole number 1–5                            |
 | Semester            | whole number 1–10                           |
 | CGPA                | 0–10, at most 2 decimal places (e.g. `8.75`) |
@@ -118,6 +122,14 @@ plain-text rows without waiting for a login, delete them
 - Designed using Java Swing
 - Created using NetBeans GUI Builder
 - Simple and interactive layout
+
+**Keyboard shortcuts**
+
+- Login / Register: press Enter in either field to submit.
+- Add Student: Enter moves to the next field; Enter in CGPA saves. After a
+  save the cursor goes back to Registration Number for the next entry.
+- View Students: Enter in the search box runs the search. "Load Students"
+  ends with a count (e.g. `5 students`) or `No students found.`
 
 ## ✨ Features
 
@@ -133,7 +145,7 @@ plain-text rows without waiting for a login, delete them
 
 - `ValidationTest`: form input rules
 - `PasswordHasherTest`: hashing, verification, malformed values
-- `StudentTableFormatterTest`: table layout and CGPA formatting
+- `StudentTableFormatterTest`: table layout (including 20-character reg numbers), CGPA formatting and the summary line
 - `DBConnectionTest`: env-var fallback, JDBC URL check and the missing-driver message
 
 The Swing forms and SQL itself are tested manually against a local MySQL.
