@@ -176,7 +176,7 @@ public class SaveDetailForm extends javax.swing.JFrame {
         return;
     }
 
-    String error = firstError(
+    String error = Validation.firstError(
             Validation.validateRegNo(regNo),
             Validation.validateFullName(fullName),
             Validation.validateYear(year),
@@ -222,15 +222,6 @@ public class SaveDetailForm extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(this, "Year, Semester, and CGPA must be numeric values.");
     }
     }//GEN-LAST:event_jButton1ActionPerformed
-
-    private static String firstError(String... errors) {
-        for (String e : errors) {
-            if (e != null) {
-                return e;
-            }
-        }
-        return null;
-    }
 
     private void jTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField3ActionPerformed
         // Enter moves on to the next field.

@@ -110,10 +110,9 @@ if (username.isEmpty() || password.isEmpty()) {
     return;
 }
 
-String error = Validation.validateUsername(username);
-if (error == null) {
-    error = Validation.validatePassword(password);
-}
+String error = Validation.firstError(
+        Validation.validateUsername(username),
+        Validation.validatePassword(password));
 if (error != null) {
     JOptionPane.showMessageDialog(this, error);
     return;

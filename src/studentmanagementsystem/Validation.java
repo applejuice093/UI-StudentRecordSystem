@@ -118,6 +118,22 @@ public final class Validation {
         return name == null ? "" : name.trim().replaceAll("\\s+", " ");
     }
 
+    /**
+     * Returns the first non-null message, or null when every check passed.
+     * Lets a form run all its validators and show one error at a time.
+     */
+    public static String firstError(String... errors) {
+        if (errors == null) {
+            return null;
+        }
+        for (String e : errors) {
+            if (e != null) {
+                return e;
+            }
+        }
+        return null;
+    }
+
     private static String validateIntRange(String raw, String label, int min, int max) {
         if (raw == null || raw.isBlank()) {
             return label + " is required.";
