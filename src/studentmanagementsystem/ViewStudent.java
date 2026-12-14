@@ -140,7 +140,9 @@ public class ViewStudent extends javax.swing.JFrame {
             while (rs.next()) {
                 addRow(table, rs);
             }
-            jTextArea1.setText(table.toString());
+            // Ends with "N students" or "No students found." for an empty table.
+            jTextArea1.setText(table.toStringWithSummary());
+            jTextArea1.setCaretPosition(0);
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(this, "Database error: " + ex.getMessage());
         }
