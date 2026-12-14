@@ -20,6 +20,10 @@ public class SaveDetailForm extends javax.swing.JFrame {
         
         initComponents();
         setLocationRelativeTo(null);
+        // Full Name has no generated Enter handler, so wire it here too.
+        jTextField2.addActionListener(e -> jTextField2.transferFocus());
+        // Enter in the last field (CGPA) clicks Save.
+        getRootPane().setDefaultButton(jButton1);
     }
 
     /**
@@ -154,7 +158,8 @@ public class SaveDetailForm extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
-        // Intentionally empty: NetBeans-generated handler for pressing Enter in the field.
+        // Enter moves on to the next field.
+        jTextField1.transferFocus();
     }//GEN-LAST:event_jTextField1ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
@@ -226,11 +231,13 @@ public class SaveDetailForm extends javax.swing.JFrame {
     }
 
     private void jTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField3ActionPerformed
-        // Intentionally empty: NetBeans-generated handler for pressing Enter in the field.
+        // Enter moves on to the next field.
+        jTextField3.transferFocus();
     }//GEN-LAST:event_jTextField3ActionPerformed
 
     private void jTextField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField4ActionPerformed
-        // Intentionally empty: NetBeans-generated handler for pressing Enter in the field.
+        // Enter moves on to the next field.
+        jTextField4.transferFocus();
     }//GEN-LAST:event_jTextField4ActionPerformed
 
     /**
