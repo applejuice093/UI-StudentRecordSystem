@@ -25,11 +25,14 @@ build:
 	$(JAVAC) $(JFLAGS) -d $(OUT_DIR)/classes $(SOURCES)
 
 test: build
+	# Start clean so classes of deleted or renamed tests are not left behind.
+	rm -rf $(OUT_DIR)/test-classes
 	mkdir -p $(OUT_DIR)/test-classes
 	$(JAVAC) $(JFLAGS) -cp $(OUT_DIR)/classes -d $(OUT_DIR)/test-classes $(TEST_SOURCES)
 	set -e; for t in $(TEST_CLASSES); do java -cp $(OUT_DIR)/classes:$(OUT_DIR)/test-classes $$t; done
 
 run: build
+	@test -f "$(MYSQL_JAR)" || { echo "MySQL Connector/J not found: $(MYSQL_JAR). See lib/README.md or pass MYSQL_JAR=path/to/jar." >&2; exit 1; }
 	java -cp $(OUT_DIR)/classes:$(MYSQL_JAR) $(MAIN)
 
 # Runnable jar: out/StudentRecordSystem.jar. Connector/J is not bundled; the

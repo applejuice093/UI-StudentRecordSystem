@@ -43,6 +43,21 @@ public class DBConnectionTest {
         }
         check("non-JDBC URL rejected with a clear message", rejected);
 
+
+        check("unset database password is empty", DBConnection.passwordSetting(null).isEmpty());
+        check("database password keeps surrounding spaces", DBConnection.passwordSetting(" secret ").equals(" secret "));
+        check("whitespace-only database password preserved", DBConnection.passwordSetting("   ").equals("   "));
+
+        check("query password redacted", DBConnection.redactUrl("jdbc:mysql://db/x?user=a&Password=secret&ssl=true")
+                        .equals("jdbc:mysql://db/x?user=a&Password=***&ssl=true"));
+        check("user-info password redacted", DBConnection.redactUrl("mysql://a:secret@db/x").equals("mysql://a:***@db/x"));
+        check("URL without credentials unchanged", DBConnection.redactUrl(DBConnection.DEFAULT_URL).equals(DBConnection.DEFAULT_URL));
+        try {
+                    DBConnection.checkUrl("mysql://a:secret@db/x");
+                    check("invalid URL with credentials rejected", false);
+                } catch (SQLException ex) {
+                    check("invalid URL error hides password", !ex.getMessage().contains("secret"));
+                }
         System.out.println("DBConnectionTest: " + passed + " passed, " + failures + " failed");
         if (failures > 0) {
             System.exit(1);

@@ -84,6 +84,36 @@ public class ValidationTest {
         expectEqual("name null normalized", "", Validation.normalizeFullName(null));
         expectValid("normalized name valid", Validation.validateFullName(Validation.normalizeFullName("Mary   Ann")));
 
+
+        expectValid("name with Hindi vowel signs", Validation.validateFullName("\u0905\u0928\u093f\u0915\u0947\u0924 \u092e\u093e\u0939\u0924\u094b"));
+        expectValid("decomposed accent", Validation.validateFullName(Validation.normalizeFullName("Jose\u0301")));
+        expectEqual("name composed to NFC", "Jos\u00e9", Validation.normalizeFullName("Jose\u0301"));
+        expectEqual("typographic apostrophe normalized", "D'Souza", Validation.normalizeFullName("D\u2019Souza"));
+        expectInvalid("name starting with combining mark", Validation.validateFullName("\u0301AB"));
+        expectInvalid("combining mark after space", Validation.validateFullName("Ann \u0301Lee"));
+
+        expectEqual("name non-breaking spaces normalized", "Aniket Mahto", Validation.normalizeFullName("\u00a0Aniket\u00a0\u2003Mahto\u3000"));
+        expectEqual("regNo pasted Unicode spaces removed", "RA2311", Validation.normalizeRegNo("\u00a0 ra2311\u3000"));
+        expectEqual("regNo keeps inner characters", "RA 2311", Validation.normalizeRegNo("ra 2311"));
+
+        expectInvalid("year with plus sign", Validation.validateYear("+2"));
+        expectInvalid("year non-ASCII digit", Validation.validateYear("\u0662"));
+        expectInvalid("semester non-ASCII digit", Validation.validateSemester("\uff13"));
+        expectEqual("negative year is out of range", "Year must be between 1 and 5.", Validation.validateYear("-1"));
+        expectEqual("huge semester is out of range", "Semester must be between 1 and 10.", Validation.validateSemester("99999999999"));
+        expectValid("year with leading zero", Validation.validateYear("02"));
+
+        for (int y = Validation.MIN_YEAR; y <= Validation.MAX_YEAR; y++) {
+                    expectValid("first semester of year " + y, Validation.validateYearSemester("" + y, "" + (2 * y - 1)));
+                    expectValid("second semester of year " + y, Validation.validateYearSemester("" + y, "" + (2 * y)));
+                }
+        expectInvalid("first year with eighth semester", Validation.validateYearSemester("1", "8"));
+        expectInvalid("fifth year with first semester", Validation.validateYearSemester("5", "1"));
+        expectEqual("year/semester check reports individual error", "Year is required.", Validation.validateYearSemester("", "2"));
+
+        expectEqual("duplicate MySQL key recognized", "true", String.valueOf(Validation.isDuplicateKey(new java.sql.SQLException("dup", "23000", 1062))));
+        expectEqual("other integrity error is not a duplicate", "false", String.valueOf(Validation.isDuplicateKey(new java.sql.SQLIntegrityConstraintViolationException("null value", "23000", 1048))));
+        expectEqual("null exception is not a duplicate", "false", String.valueOf(Validation.isDuplicateKey(null)));
         System.out.println("ValidationTest: " + passed + " passed, " + failures + " failed");
         if (failures > 0) {
             System.exit(1);

@@ -12,6 +12,7 @@ public class LoginForm extends javax.swing.JFrame {
     
     public LoginForm() {
         initComponents();
+        setTitle("Student Record System - Login");
         setLocationRelativeTo(null);
         // Pressing Enter in the username or password field clicks Login.
         getRootPane().setDefaultButton(jButton1);
@@ -160,10 +161,15 @@ public class LoginForm extends javax.swing.JFrame {
                 stored.getBytes(java.nio.charset.StandardCharsets.UTF_8),
                 password.getBytes(java.nio.charset.StandardCharsets.UTF_8));
         if (legacyMatch) {
-            try (PreparedStatement up = conn.prepareStatement("UPDATE users SET password = ? WHERE username = ?")) {
+            try (PreparedStatement up = conn.prepareStatement("UPDATE users SET password = ? WHERE username = ? AND CAST(password AS BINARY) = CAST(? AS BINARY)")) {
                 up.setString(1, PasswordHasher.hash(password));
                 up.setString(2, username);
-                up.executeUpdate();
+                up.setString(3, stored);
+                // Only migrate the value that was just verified. If the account's
+                // password changed in the meantime, don't overwrite the new one.
+                if (up.executeUpdate() != 1) {
+                    return false;
+                }
             }
         }
         return legacyMatch;

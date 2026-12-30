@@ -19,6 +19,7 @@ public class SaveDetailForm extends javax.swing.JFrame {
     public SaveDetailForm() {
         
         initComponents();
+        setTitle("Student Record System - Add Student");
         setLocationRelativeTo(null);
         // Full Name has no generated Enter handler, so wire it here too.
         jTextField2.addActionListener(e -> jTextField2.transferFocus());
@@ -171,19 +172,31 @@ public class SaveDetailForm extends javax.swing.JFrame {
         String cgpa = jTextField5.getText().trim();
 
         // Basic validation
-        if (regNo.isEmpty() || fullName.isEmpty() || year.isEmpty() || semester.isEmpty() || cgpa.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Please fill all fields.");
-            return;
+        javax.swing.JTextField[] fields = {jTextField1, jTextField2, jTextField3, jTextField4, jTextField5};
+        String[] values = {regNo, fullName, year, semester, cgpa};
+        for (int i = 0; i < fields.length; i++) {
+            if (values[i].isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Please fill all fields.");
+                fields[i].requestFocusInWindow();
+                return;
+            }
         }
 
-        String error = Validation.firstError(
+        String[] errors = {
                 Validation.validateRegNo(regNo),
                 Validation.validateFullName(fullName),
                 Validation.validateYear(year),
                 Validation.validateSemester(semester),
-                Validation.validateCgpa(cgpa));
+                Validation.validateCgpa(cgpa)};
+        for (int i = 0; i < fields.length; i++) {
+            if (errors[i] != null) {
+                showFieldError(fields[i], errors[i]);
+                return;
+            }
+        }
+        String error = Validation.validateYearSemester(year, semester);
         if (error != null) {
-            JOptionPane.showMessageDialog(this, error);
+            showFieldError(jTextField4, error);
             return;
         }
 
@@ -214,14 +227,25 @@ public class SaveDetailForm extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this, "Failed to save student details.");
             }
 
-        } catch (java.sql.SQLIntegrityConstraintViolationException ex) {
-            JOptionPane.showMessageDialog(this, "A student with Registration Number '" + regNo + "' already exists.");
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this, "Database Error: " + ex.getMessage());
+            if (Validation.isDuplicateKey(ex)) {
+                JOptionPane.showMessageDialog(this, "A student with Registration Number '" + regNo + "' already exists.");
+                jTextField1.requestFocusInWindow();
+                jTextField1.selectAll();
+            } else {
+                JOptionPane.showMessageDialog(this, "Database Error: " + ex.getMessage());
+            }
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(this, "Year, Semester, and CGPA must be numeric values.");
         }
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    /** Shows a validation error and selects the field the user needs to correct. */
+    private void showFieldError(javax.swing.JTextField field, String error) {
+        JOptionPane.showMessageDialog(this, error);
+        field.requestFocusInWindow();
+        field.selectAll();
+    }
 
     private void jTextField3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField3ActionPerformed
         // Enter moves on to the next field.
