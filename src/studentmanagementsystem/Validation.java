@@ -62,6 +62,26 @@ public final class Validation {
         return validateIntRange(semester, "Semester", MIN_SEMESTER, MAX_SEMESTER);
     }
 
+    /**
+     * Each academic year has two semesters: year 1 -> 1-2, year 2 -> 3-4, ...
+     * Call after both fields have passed their individual range checks.
+     */
+    public static String validateYearSemester(String year, String semester) {
+        String error = firstError(validateYear(year), validateSemester(semester));
+        if (error != null) {
+            return error;
+        }
+        int y = Integer.parseInt(year.trim());
+        int s = Integer.parseInt(semester.trim());
+        int first = 2 * y - 1;
+        int second = 2 * y;
+        if (s != first && s != second) {
+            return "Semester " + s + " does not match Year " + y
+                    + ". Enter semester " + first + " or " + second + ".";
+        }
+        return null;
+    }
+
     public static String validateCgpa(String cgpa) {
         if (cgpa == null || cgpa.isBlank()) {
             return "CGPA is required.";

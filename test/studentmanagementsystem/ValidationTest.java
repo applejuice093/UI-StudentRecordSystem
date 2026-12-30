@@ -102,6 +102,14 @@ public class ValidationTest {
         expectEqual("negative year is out of range", "Year must be between 1 and 5.", Validation.validateYear("-1"));
         expectEqual("huge semester is out of range", "Semester must be between 1 and 10.", Validation.validateSemester("99999999999"));
         expectValid("year with leading zero", Validation.validateYear("02"));
+
+        for (int y = Validation.MIN_YEAR; y <= Validation.MAX_YEAR; y++) {
+                    expectValid("first semester of year " + y, Validation.validateYearSemester("" + y, "" + (2 * y - 1)));
+                    expectValid("second semester of year " + y, Validation.validateYearSemester("" + y, "" + (2 * y)));
+                }
+        expectInvalid("first year with eighth semester", Validation.validateYearSemester("1", "8"));
+        expectInvalid("fifth year with first semester", Validation.validateYearSemester("5", "1"));
+        expectEqual("year/semester check reports individual error", "Year is required.", Validation.validateYearSemester("", "2"));
         System.out.println("ValidationTest: " + passed + " passed, " + failures + " failed");
         if (failures > 0) {
             System.exit(1);

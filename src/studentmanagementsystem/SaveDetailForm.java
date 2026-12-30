@@ -182,6 +182,9 @@ public class SaveDetailForm extends javax.swing.JFrame {
                 Validation.validateYear(year),
                 Validation.validateSemester(semester),
                 Validation.validateCgpa(cgpa));
+        if (error == null) {
+            error = Validation.validateYearSemester(year, semester);
+        }
         if (error != null) {
             JOptionPane.showMessageDialog(this, error);
             return;
