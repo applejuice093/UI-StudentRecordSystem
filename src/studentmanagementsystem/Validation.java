@@ -153,11 +153,19 @@ public final class Validation {
         if (raw == null || raw.isBlank()) {
             return label + " is required.";
         }
+        String trimmed = raw.trim();
+        // Integer.parseInt also accepts signs and non-ASCII digits. Require the
+        // same plain ASCII digits as CGPA, allowing an optional leading minus so
+        // negative values still report an out-of-range error.
+        if (!trimmed.matches("-?[0-9]+")) {
+            return label + " must be a whole number.";
+        }
         int value;
         try {
-            value = Integer.parseInt(raw.trim());
+            value = Integer.parseInt(trimmed);
         } catch (NumberFormatException ex) {
-            return label + " must be a whole number.";
+            // Too many digits to fit in an int.
+            return label + " must be between " + min + " and " + max + ".";
         }
         if (value < min || value > max) {
             return label + " must be between " + min + " and " + max + ".";

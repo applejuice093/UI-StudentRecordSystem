@@ -95,6 +95,13 @@ public class ValidationTest {
         expectEqual("name non-breaking spaces normalized", "Aniket Mahto", Validation.normalizeFullName("\u00a0Aniket\u00a0\u2003Mahto\u3000"));
         expectEqual("regNo pasted Unicode spaces removed", "RA2311", Validation.normalizeRegNo("\u00a0 ra2311\u3000"));
         expectEqual("regNo keeps inner characters", "RA 2311", Validation.normalizeRegNo("ra 2311"));
+
+        expectInvalid("year with plus sign", Validation.validateYear("+2"));
+        expectInvalid("year non-ASCII digit", Validation.validateYear("\u0662"));
+        expectInvalid("semester non-ASCII digit", Validation.validateSemester("\uff13"));
+        expectEqual("negative year is out of range", "Year must be between 1 and 5.", Validation.validateYear("-1"));
+        expectEqual("huge semester is out of range", "Semester must be between 1 and 10.", Validation.validateSemester("99999999999"));
+        expectValid("year with leading zero", Validation.validateYear("02"));
         System.out.println("ValidationTest: " + passed + " passed, " + failures + " failed");
         if (failures > 0) {
             System.exit(1);
