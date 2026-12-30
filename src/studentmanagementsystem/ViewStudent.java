@@ -17,6 +17,7 @@ public class ViewStudent extends javax.swing.JFrame {
     public ViewStudent() {
         
         initComponents();
+        setTitle("Student Record System - View Students");
         setLocationRelativeTo(null);
     }
 

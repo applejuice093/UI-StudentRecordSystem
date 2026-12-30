@@ -12,6 +12,7 @@ public class LoginForm extends javax.swing.JFrame {
     
     public LoginForm() {
         initComponents();
+        setTitle("Student Record System - Login");
         setLocationRelativeTo(null);
         // Pressing Enter in the username or password field clicks Login.
         getRootPane().setDefaultButton(jButton1);

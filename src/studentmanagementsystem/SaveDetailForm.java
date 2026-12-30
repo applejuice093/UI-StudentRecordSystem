@@ -19,6 +19,7 @@ public class SaveDetailForm extends javax.swing.JFrame {
     public SaveDetailForm() {
         
         initComponents();
+        setTitle("Student Record System - Add Student");
         setLocationRelativeTo(null);
         // Full Name has no generated Enter handler, so wire it here too.
         jTextField2.addActionListener(e -> jTextField2.transferFocus());
