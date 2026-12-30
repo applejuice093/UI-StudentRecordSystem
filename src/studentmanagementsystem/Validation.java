@@ -154,6 +154,15 @@ public final class Validation {
     }
 
     /**
+     * MySQL reports a duplicate primary key or unique value as error 1062.
+     * Other integrity errors (missing values, check constraints) must not be
+     * reported to the user as a duplicate account or student.
+     */
+    public static boolean isDuplicateKey(java.sql.SQLException ex) {
+        return ex != null && ex.getErrorCode() == 1062;
+    }
+
+    /**
      * Returns the first non-null message, or null when every check passed.
      * Lets a form run all its validators and show one error at a time.
      */

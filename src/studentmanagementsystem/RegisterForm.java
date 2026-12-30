@@ -138,10 +138,12 @@ public class RegisterForm extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this, "Registration Failed");
             }
 
-        } catch (java.sql.SQLIntegrityConstraintViolationException ex) {
-            JOptionPane.showMessageDialog(this, "That username is already taken. Please choose another.");
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+            if (Validation.isDuplicateKey(ex)) {
+                JOptionPane.showMessageDialog(this, "That username is already taken. Please choose another.");
+            } else {
+                JOptionPane.showMessageDialog(this, "Error: " + ex.getMessage());
+            }
         }
 
     }//GEN-LAST:event_jButton1ActionPerformed

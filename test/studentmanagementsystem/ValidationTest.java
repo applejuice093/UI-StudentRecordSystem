@@ -110,6 +110,10 @@ public class ValidationTest {
         expectInvalid("first year with eighth semester", Validation.validateYearSemester("1", "8"));
         expectInvalid("fifth year with first semester", Validation.validateYearSemester("5", "1"));
         expectEqual("year/semester check reports individual error", "Year is required.", Validation.validateYearSemester("", "2"));
+
+        expectEqual("duplicate MySQL key recognized", "true", String.valueOf(Validation.isDuplicateKey(new java.sql.SQLException("dup", "23000", 1062))));
+        expectEqual("other integrity error is not a duplicate", "false", String.valueOf(Validation.isDuplicateKey(new java.sql.SQLIntegrityConstraintViolationException("null value", "23000", 1048))));
+        expectEqual("null exception is not a duplicate", "false", String.valueOf(Validation.isDuplicateKey(null)));
         System.out.println("ValidationTest: " + passed + " passed, " + failures + " failed");
         if (failures > 0) {
             System.exit(1);
