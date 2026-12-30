@@ -91,6 +91,10 @@ public class ValidationTest {
         expectEqual("typographic apostrophe normalized", "D'Souza", Validation.normalizeFullName("D\u2019Souza"));
         expectInvalid("name starting with combining mark", Validation.validateFullName("\u0301AB"));
         expectInvalid("combining mark after space", Validation.validateFullName("Ann \u0301Lee"));
+
+        expectEqual("name non-breaking spaces normalized", "Aniket Mahto", Validation.normalizeFullName("\u00a0Aniket\u00a0\u2003Mahto\u3000"));
+        expectEqual("regNo pasted Unicode spaces removed", "RA2311", Validation.normalizeRegNo("\u00a0 ra2311\u3000"));
+        expectEqual("regNo keeps inner characters", "RA 2311", Validation.normalizeRegNo("ra 2311"));
         System.out.println("ValidationTest: " + passed + " passed, " + failures + " failed");
         if (failures > 0) {
             System.exit(1);

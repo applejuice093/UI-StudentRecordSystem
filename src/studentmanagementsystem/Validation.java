@@ -110,7 +110,12 @@ public final class Validation {
      * are stored and searched identically. Returns "" for null.
      */
     public static String normalizeRegNo(String regNo) {
-        return regNo == null ? "" : regNo.trim().toUpperCase(java.util.Locale.ROOT);
+        if (regNo == null) {
+            return "";
+        }
+        // Strip Unicode spaces at both ends, including non-breaking spaces from pasted text.
+        String value = regNo.replaceAll("^[\\s\\p{Z}]+|[\\s\\p{Z}]+$", "");
+        return value.toUpperCase(java.util.Locale.ROOT);
     }
 
     /**
@@ -121,9 +126,11 @@ public final class Validation {
      * word processors) to a plain one. Returns "" for null.
      */
     public static String normalizeFullName(String name) {
-        return name == null ? "" : java.text.Normalizer.normalize(name.trim(), java.text.Normalizer.Form.NFC)
+        return name == null ? "" : java.text.Normalizer.normalize(name, java.text.Normalizer.Form.NFC)
                 .replace('\u2019', '\'')
-                .replaceAll("\\s+", " ");
+                // Pasted text often contains non-breaking spaces, which \s does not match.
+                .replaceAll("[\\s\\p{Z}]+", " ")
+                .trim();
     }
 
     /**
