@@ -52,7 +52,24 @@ public final class StudentTableFormatter {
 
     /** Shortens names longer than the column so alignment stays intact. */
     static String truncate(String name) {
-        return name.length() > NAME_WIDTH ? name.substring(0, NAME_WIDTH - 3) + "..." : name;
+        if (name.length() <= NAME_WIDTH) {
+            return name;
+        }
+        int end = NAME_WIDTH - 3;
+        // Don't cut between the two halves of a supplementary character, or
+        // separate an accent/vowel sign from the letter it belongs to.
+        while (end > 0 && (Character.isLowSurrogate(name.charAt(end))
+                && Character.isHighSurrogate(name.charAt(end - 1))
+                || isMark(name.charAt(end)))) {
+            end--;
+        }
+        return name.substring(0, end) + "...";
+    }
+
+    private static boolean isMark(char c) {
+        int type = Character.getType(c);
+        return type == Character.NON_SPACING_MARK || type == Character.COMBINING_SPACING_MARK
+                || type == Character.ENCLOSING_MARK;
     }
 
     /** Formats CGPA with two decimals; exact for DECIMAL(4,2) values. */
