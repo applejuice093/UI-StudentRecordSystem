@@ -17,6 +17,7 @@ public class ViewStudent extends javax.swing.JFrame {
     public ViewStudent() {
         
         initComponents();
+        prepareOutputArea();
         setTitle("Student Record System - View Students");
         setLocationRelativeTo(null);
     }
@@ -146,6 +147,8 @@ public class ViewStudent extends javax.swing.JFrame {
             jTextArea1.setText(table.toStringWithSummary());
             jTextArea1.setCaretPosition(0);
         } catch (SQLException ex) {
+            // Don't leave an earlier result on screen that could be mistaken for this one.
+            jTextArea1.setText("");
             JOptionPane.showMessageDialog(this, "Database error: " + ex.getMessage());
         }
     }//GEN-LAST:event_jButton1ActionPerformed
@@ -194,6 +197,8 @@ public class ViewStudent extends javax.swing.JFrame {
                 }
             }
         } catch (SQLException ex) {
+            // Don't leave an earlier result on screen that could be mistaken for this one.
+            jTextArea1.setText("");
             JOptionPane.showMessageDialog(this, "Database error: " + ex.getMessage());
         }
     }//GEN-LAST:event_jButton2ActionPerformed
