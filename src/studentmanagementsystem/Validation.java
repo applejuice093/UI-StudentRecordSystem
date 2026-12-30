@@ -40,8 +40,12 @@ public final class Validation {
         if (name == null || name.isBlank()) {
             return "Full Name is required.";
         }
-        if (!name.trim().matches("[\\p{L} .'-]{2,100}")) {
+        if (!name.trim().matches("[\\p{L}\\p{M} .'-]{2,100}")) {
             return "Full Name must be 2-100 characters and contain only letters, spaces, '.', ''' or '-'.";
+        }
+        // Combining marks (e.g. vowel signs in Hindi names) must follow a letter.
+        if (!name.strip().matches("\\p{L}.*") || name.matches(".*[ .'-]\\p{M}.*")) {
+            return "Full Name must start with a letter, and accent marks must follow a letter.";
         }
         // Punctuation-only input such as "..", "- -" or "''" is not a name.
         if (!name.matches(".*\\p{L}.*")) {
@@ -112,10 +116,14 @@ public final class Validation {
     /**
      * Collapses runs of whitespace (including tabs) inside a full name to a
      * single space and trims the ends, so "Aniket   Mahto" is stored and
-     * listed the same way as "Aniket Mahto". Returns "" for null.
+     * listed the same way as "Aniket Mahto". Composes accents (NFC) and
+     * converts a typographic apostrophe (as inserted by phone keyboards and
+     * word processors) to a plain one. Returns "" for null.
      */
     public static String normalizeFullName(String name) {
-        return name == null ? "" : name.trim().replaceAll("\\s+", " ");
+        return name == null ? "" : java.text.Normalizer.normalize(name.trim(), java.text.Normalizer.Form.NFC)
+                .replace('\u2019', '\'')
+                .replaceAll("\\s+", " ");
     }
 
     /**

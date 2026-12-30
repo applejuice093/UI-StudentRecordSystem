@@ -84,6 +84,13 @@ public class ValidationTest {
         expectEqual("name null normalized", "", Validation.normalizeFullName(null));
         expectValid("normalized name valid", Validation.validateFullName(Validation.normalizeFullName("Mary   Ann")));
 
+
+        expectValid("name with Hindi vowel signs", Validation.validateFullName("\u0905\u0928\u093f\u0915\u0947\u0924 \u092e\u093e\u0939\u0924\u094b"));
+        expectValid("decomposed accent", Validation.validateFullName(Validation.normalizeFullName("Jose\u0301")));
+        expectEqual("name composed to NFC", "Jos\u00e9", Validation.normalizeFullName("Jose\u0301"));
+        expectEqual("typographic apostrophe normalized", "D'Souza", Validation.normalizeFullName("D\u2019Souza"));
+        expectInvalid("name starting with combining mark", Validation.validateFullName("\u0301AB"));
+        expectInvalid("combining mark after space", Validation.validateFullName("Ann \u0301Lee"));
         System.out.println("ValidationTest: " + passed + " passed, " + failures + " failed");
         if (failures > 0) {
             System.exit(1);
