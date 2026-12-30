@@ -94,6 +94,28 @@ If MySQL is not running, the app reports a connection error after about
 **From NetBeans**: File → Open Project, add the MySQL Connector JAR to
 Libraries, set the environment variables, then Run.
 
+**From Windows PowerShell**
+
+The Makefile is not required. Set the database password and compile directly
+with the JDK:
+
+```powershell
+$env:SRS_DB_PASS = "your_mysql_password"
+New-Item -ItemType Directory -Force out/classes | Out-Null
+javac --release 17 -encoding UTF-8 -d out/classes src/studentmanagementsystem/*.java
+java -cp "out/classes;lib/mysql-connector-j.jar" studentmanagementsystem.StudentManagementSystem
+```
+
+## 🩺 Troubleshooting
+
+| Message or symptom | What to check |
+|--------------------|---------------|
+| MySQL JDBC driver not found | Put Connector/J in `lib/mysql-connector-j.jar`, or pass `MYSQL_JAR=...` to `make run`. |
+| Access denied for user | Check `SRS_DB_USER` and `SRS_DB_PASS` in the same terminal that starts the app. |
+| Unknown database `studentdb` or missing table | Run `db/schema.sql` first. |
+| Communications link failure | Start the MySQL server and check the host and port in `SRS_DB_URL`. |
+| Needs a graphical desktop session | Launch the app from a desktop session; `make test` also works without a display. |
+
 ## 🔐 Passwords
 
 Login passwords are stored as salted PBKDF2-HMAC-SHA256 hashes
@@ -110,9 +132,9 @@ plain-text rows without waiting for a login, delete them
 | Field               | Rule                                        |
 |---------------------|---------------------------------------------|
 | Registration Number | letters, digits, `-` (at least one letter or digit); up to 20 chars; stored upper-case |
-| Full Name           | 2–100 letters/spaces/`.`/`'`/`-`, at least one letter; repeated spaces collapsed |
+| Full Name           | 2–100 characters: letters (including accent marks), spaces, `.`, `'`, `-`; starts with a letter; repeated spaces collapsed and typographic apostrophes converted |
 | Year                | whole number 1–5                            |
-| Semester            | whole number 1–10                           |
+| Semester            | whole number 1–10; must match the year (year 1: 1–2, year 2: 3–4, … year 5: 9–10) |
 | CGPA                | 0–10, at most 2 decimal places (e.g. `8.75`) |
 | Username            | 3–30 letters, digits, `_`, `.`              |
 | Password            | 6–128 characters, not only spaces           |
