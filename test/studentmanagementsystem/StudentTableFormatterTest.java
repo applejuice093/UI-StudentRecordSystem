@@ -67,6 +67,11 @@ public class StudentTableFormatterTest {
         String pair = "A".repeat(25) + new String(Character.toChars(0x20000)) + "ZZZZ";
         check("complete supplementary character before cut is kept",
                 StudentTableFormatter.truncate(pair).equals("A".repeat(25) + new String(Character.toChars(0x20000)) + "..."));
+
+        String control = new StudentTableFormatter().addRow("RA\t1", "Ann\nLee\u2028X", 1, 1, BigDecimal.ONE).toString();
+        String[] controlLines = control.split("\\R");
+        check("control characters do not add table rows", controlLines.length == 3);
+        check("control characters displayed as spaces", controlLines[2].startsWith("RA 1") && controlLines[2].contains("Ann Lee X"));
         System.out.println("StudentTableFormatterTest: " + passed + " passed, " + failures + " failed");
         if (failures > 0) {
             System.exit(1);

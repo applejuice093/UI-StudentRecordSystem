@@ -25,13 +25,21 @@ public final class StudentTableFormatter {
     /** Appends one student row. Null text values are shown as blanks. */
     public StudentTableFormatter addRow(String regNo, String fullName, int year, int semester, BigDecimal cgpa) {
         sb.append(String.format(ROW_FORMAT,
-                regNo == null ? "" : regNo,
-                truncate(fullName == null ? "" : fullName),
+                singleLine(regNo),
+                truncate(singleLine(fullName)),
                 year,
                 semester,
                 formatCgpa(cgpa)));
         rows++;
         return this;
+    }
+
+    /**
+     * Older or manually imported rows may contain tabs or line breaks. Render
+     * them as spaces so every student still occupies exactly one table row.
+     */
+    static String singleLine(String value) {
+        return value == null ? "" : value.replaceAll("[\\p{Cc}\\u2028\\u2029]", " ");
     }
 
     /** Number of student rows added so far (header lines not counted). */
