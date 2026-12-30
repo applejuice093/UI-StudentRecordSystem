@@ -34,6 +34,10 @@ public class PasswordHasherTest {
         check("isHashed false for plain text", !PasswordHasher.isHashed("hunter2"));
         check("unicode password round-trips", PasswordHasher.verify("pässwörd✓", PasswordHasher.hash("pässwörd✓")));
 
+
+        check("excessive iteration count rejected", !PasswordHasher.verify("x", "pbkdf2$2147483647$AAAA$AAAA"));
+        check("empty salt rejected", !PasswordHasher.verify("x", "pbkdf2$1000$$AAAA"));
+        check("empty digest rejected", !PasswordHasher.verify("x", "pbkdf2$1000$AAAA$"));
         System.out.println("PasswordHasherTest: " + passed + " passed, " + failures + " failed");
         if (failures > 0) {
             System.exit(1);
