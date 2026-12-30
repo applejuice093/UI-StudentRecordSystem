@@ -43,6 +43,10 @@ public class DBConnectionTest {
         }
         check("non-JDBC URL rejected with a clear message", rejected);
 
+
+        check("unset database password is empty", DBConnection.passwordSetting(null).isEmpty());
+        check("database password keeps surrounding spaces", DBConnection.passwordSetting(" secret ").equals(" secret "));
+        check("whitespace-only database password preserved", DBConnection.passwordSetting("   ").equals("   "));
         System.out.println("DBConnectionTest: " + passed + " passed, " + failures + " failed");
         if (failures > 0) {
             System.exit(1);
